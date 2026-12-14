@@ -15,7 +15,14 @@ def testimony() -> str:
     )
 
 
-if __name__ == "__main__":
+def file_statement(limit: int = 160) -> Path:
+    statement = testimony()
+    assert len(statement) <= limit, f"statement runs {len(statement)} chars, over {limit}"
     destination = Path("/output/entry.txt")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(testimony() + "\n", encoding="utf-8")
+    destination.write_text(statement + "\n", encoding="utf-8")
+    return destination
+
+
+if __name__ == "__main__":
+    file_statement()
